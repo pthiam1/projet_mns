@@ -80,6 +80,17 @@ Les demandes enregistrées dans `members` ne sont pas automatiquement envoyées 
 
 La vérification du rôle est faite par les politiques RLS de Supabase pour les insertions et les uploads, pas seulement par l’interface. Ne jamais exposer de clé `service_role` dans l’application.
 
+## Hébergement gratuit avec Netlify
+
+Le dépôt contient `netlify.toml` : Netlify utilisera `npm run build`, publiera `dist` et redirigera les routes de l’application vers `index.html` pour que `/admin` fonctionne aussi en accès direct.
+
+1. Créer un compte sur [Netlify](https://app.netlify.com/signup) et choisir le forfait Free.
+2. Ajouter un nouveau site en important le dépôt GitHub `pthiam1/projet_mns`, avec `main` comme branche de production.
+3. Dans les paramètres du site, ajouter les variables d’environnement de build `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`, depuis **Supabase → Project Settings → API**.
+4. Relancer le déploiement. Netlify fournira une adresse publique `*.netlify.app`; un nom de domaine personnalisé est facultatif.
+
+La clé `anon`/publishable est destinée au navigateur; ne jamais saisir `service_role` ou une clé secrète dans les variables `VITE_`. Les limites d’usage du forfait gratuit s’appliquent. La vidéo locale fait environ 68 Mo et consomme de la bande passante lorsqu’elle est regardée; surveiller l’usage Netlify si le site reçoit beaucoup de visites.
+
 ## Commandes disponibles
 
 ```bash
