@@ -38,4 +38,40 @@
   .hover-lift:hover {
     transform: translateY(-6px);
   }
+  @keyframes logo-orbit {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  .logo-orbit-ring {
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(247, 201, 72, 0.9) 72deg,
+      rgba(255, 255, 255, 0.65) 96deg,
+      transparent 150deg,
+      transparent 360deg
+    );
+    animation: logo-orbit 8s linear infinite;
+  }
+  @keyframes logo-spin-grow {
+    0% {
+      transform: rotate(0deg) scale(1);
+    }
+    50% {
+      transform: rotate(180deg) scale(1.18);
+    }
+    100% {
+      transform: rotate(360deg) scale(1);
+    }
+  }
+  .logo-motion {
+    animation: logo-spin-grow 5s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo-orbit-ring,
+    .logo-motion {
+      animation: none;
+    }
+  }
 }

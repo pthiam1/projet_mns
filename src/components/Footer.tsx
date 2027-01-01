@@ -15,8 +15,8 @@ export default function Footer({ onNavigate }: FooterProps) {
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-white">
-                <img src="/images/logo_MNS.png" alt="" className="h-full w-full object-contain p-1" />
+              <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-white">
+                <img src="/images/logo_parti.png" alt="" className="h-full w-full object-contain p-0" />
               </span>
               <span className="font-display text-xl font-bold">
                 Jël Liñu Moom <span className="text-gold-300">— Les Nationalistes</span>

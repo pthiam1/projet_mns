@@ -37,9 +37,19 @@ export default function Header({ page, onNavigate }: HeaderProps) {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-        <button onClick={() => go('accueil')} className="group flex items-center gap-3 text-left">
-          <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-white shadow-md shadow-gold-600/30 transition-transform duration-300 group-hover:scale-105">
-            <img src="/images/logo_parti.png" alt="" className="h-full w-full object-contain p-1" />
+        <button onClick={() => go('accueil')} className="group/logo flex items-center gap-3 text-left">
+          <span className="relative isolate block h-14 w-14 shrink-0">
+            <span
+              aria-hidden="true"
+              className="logo-orbit-ring pointer-events-none absolute -inset-1 rounded-full opacity-80 transition-opacity duration-500 group-hover/logo:opacity-100"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-0.5 rounded-full bg-gold-400/20 opacity-60 blur-md transition-opacity duration-500 group-hover/logo:opacity-100"
+            />
+            <span className="logo-motion relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white shadow-md shadow-gold-600/30">
+              <img src="/images/logo_parti.png" alt="" className="h-full w-full object-contain p-0" />
+            </span>
           </span>
           <span className="leading-tight">
             <span className="block font-display text-lg font-bold text-white">
